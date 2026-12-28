@@ -1,0 +1,10 @@
+sets_of_uniqueness
+
+This repository contains, in the folder BorelDet/, a changed version of
+
+  A formalization of Borel determinacy in Lean, by Sven Manthe
+  https://github.com/sven-manthe/A-formalization-of-Borel-determinacy-in-Lean
+  commit 42bc874b2357ca7e7573b31854a0d09761e11e41, licensed under the Apache License, Version 2.0.
+
+The files were changed for Lean 4.37.1, Mathlib 58f6e1a and the module system of Lean. The licence of
+the original, its commit and the full difference are in provenance/BorelDet/.

@@ -1,0 +1,7 @@
+{
+  "challenge_module": "InteriorChallenge",
+  "solution_module": "InteriorSolution",
+  "theorem_names": ["SetsOfUniqueness.isSetOfUniqueness_of_forall_isClosed_subset"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}

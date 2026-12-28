@@ -1,0 +1,7 @@
+{
+  "challenge_module": "UnionChallenge",
+  "solution_module": "UnionSolution",
+  "theorem_names": ["SetsOfUniqueness.isSetOfUniqueness_iUnion_of_borel"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}

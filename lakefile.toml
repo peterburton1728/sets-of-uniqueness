@@ -1,0 +1,44 @@
+name = "sets_of_uniqueness"
+version = "0.1.0"
+defaultTargets = ["InteriorSolution", "UnionSolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+# Lean 4.37.1 (lean-toolchain); this is the commit of Mathlib's tag v4.37.1.
+[[lean_lib]]
+name = "Uniq"
+globs = ["Uniq.+"]
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "InteriorChallenge"
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "InteriorSolution"
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "UnionChallenge"
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "UnionSolution"
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "ModelTests"
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]
+
+[[lean_lib]]
+name = "Audit"
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]
+
+# Sven Manthe's proof of Borel determinacy, ported (see NOTICE).
+[[lean_lib]]
+name = "BorelDet"
+globs = ["BorelDet.+"]
+moreLeanArgs = ["-j", "1", "-DElab.async=false"]

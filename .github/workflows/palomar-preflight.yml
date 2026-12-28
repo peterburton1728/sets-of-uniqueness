@@ -1,0 +1,31 @@
+name: Palomar test run
+
+# Started by hand only: a push starts nothing. The run checks both entries with
+# the program that Palomar uses, and it submits nothing to Palomar.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  interior:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: interior0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-interior.json","formalization_metadata_path":"interior/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  union:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: union0000001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator-union.json","formalization_metadata_path":"union/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The Interior Problem for sets of uniqueness has a positive answer
+  description: >-
+    A set P of points of the circle ℝ/2πℤ is a set of uniqueness if the only
+    trigonometric series whose symmetric partial sums converge to 0 at every
+    point outside P is the series with all coefficients 0. The theorem says: if
+    every closed subset of P is a set of uniqueness, then P is a set of
+    uniqueness. Nothing else is assumed about P. Equivalently, every set that
+    is not a set of uniqueness has a closed subset that is not one either. This
+    is a positive answer to the Interior Problem, which goes back to Bary
+    (1927) and is Problem 3 in the list of Kechris and Louveau (Descriptive Set
+    Theory and the Structure of Sets of Uniqueness, 1987, pages 47 and 349).
+    The main step concerns a trigonometric series S with coefficients tending
+    to 0 and a closed set F on which the partial sums of S are uniformly
+    bounded and tend to 0 almost everywhere: if the formal product of S with a
+    function that has an absolutely convergent Fourier series is supported in
+    F, then this product is 0. It rests on an estimate for short intervals
+    whose constant does not depend on F or S. The proof was found and
+    formalized by AI systems under the direction of the author. Lean has
+    checked it; no human has checked it in full. The result on the Union
+    Problem in the same repository is a separate entry.
+  authors: [Peter Burton]
+  responsible_maintainers: [Peter Burton]
+  license: Apache-2.0
+
+sources:
+  - title: The Interior Problem for sets of uniqueness has a positive answer
+    type: original-proof
+    relationship: other
+    contributors:
+      - name: Claude Opus 5.6 (Anthropic)
+        role: found the proof and wrote the Lean development, the statement files, the model tests, the metadata and the accompanying texts, under the author's direction
+    note: >-
+      This formalization is the first presentation of the result. The informal
+      proof was found on 27 and 28 December 2026 by sessions of Claude Opus
+      5.6; it had not been published when this file was written, and no
+      priority is claimed from it. We know of no earlier solution of the
+      Interior Problem. Searches of the web and of the arXiv on 27 and 28
+      December 2026, made by AI agents, found none; they were not exhaustive
+      and do not certify priority. The main step is the theorem on
+      removability, Uniq.removable, with the estimate Uniq.key_estimate on
+      which it rests. The passage from it to the theorem uses a method of
+      Kechris and Louveau (Section VII.1 of their book) and classical facts.
+
+  - title: Descriptive Set Theory and the Structure of Sets of Uniqueness
+    authors: [Alexander S. Kechris, Alain Louveau]
+    year: 1987
+    type: book
+    id: https://doi.org/10.1017/CBO9780511758850
+    location: Definition 1 of Section I.2 (p. 24); Section I.6 (p. 47); Problem 3 of the list of problems (p. 349); Section VII.1
+    relationship: background
+    note: >-
+      London Mathematical Society Lecture Note Series 128, Cambridge University
+      Press. States the problem answered here and the definition that is
+      formalized. A set all of whose closed subsets are sets of uniqueness is
+      called there a set of interior uniqueness, and the question is whether
+      every such set is a set of uniqueness. The book shows that it is enough
+      to consider countable unions of G_δ sets, and then states the problem for
+      these. The book also has the classical facts behind the proof (Rajchman's
+      formal multiplication, localization, pseudofunctions as the dual objects
+      of absolutely convergent Fourier series). The facts that are used are
+      proved in this package or in Mathlib; none is assumed.
+
+  - title: Trigonometric series and set theory
+    authors: [Alexander S. Kechris]
+    year: 2009
+    type: other
+    id: https://sms.wgtn.ac.nz/foswiki/pub/Events/CCS2017/Slides/trigonometric_series_and_set_theory.pdf
+    location: The slide on problems that are still open, pages 82 to 86 of the file
+    relationship: background
+    note: >-
+      Lecture slides, dated 8 January 2009. They list the Interior Problem
+      among problems that are still open, attribute it to Bary (1927), and ask
+      it for Borel sets. The theorem here has no such restriction.
+
+  - title: Sur l'unicité du développement trigonométrique
+    authors: [Nina Bary]
+    year: 1927
+    type: paper
+    id: https://doi.org/10.4064/fm-9-1-62-115
+    relationship: background
+    note: >-
+      Fundamenta Mathematicae 9 (1927) 62-115. Origin of the problem according
+      to the slides cited above. The paper itself was not consulted.
+
+related_formalizations:
+  - id: https://github.com/sven-manthe/A-formalization-of-Borel-determinacy-in-Lean/tree/42bc874b2357ca7e7573b31854a0d09761e11e41
+    relationship: other
+    note: >-
+      Not used by this entry. A port of it is in the folder BorelDet of the
+      repository, because the companion entry on the Union Problem uses it.
+      InteriorSolution.lean does not import it. A web search and a look at the
+      200 most recent entries of the Palomar registry on 28 December 2026 found
+      no earlier formalization of results on sets of uniqueness.
+
+classification:
+  arxiv: [math.CA, math.LO]
+  msc2020: ["42A63", "43A46", "03E15"]
+
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus 5.6]
+      framework: research sessions of Claude set up by the author
+      tool_setup: >-
+        Informal proof, 27 and 28 December 2026. Several sessions worked on the
+        problem and found several proofs of the main step; some of them had
+        seen parts of the work of others. The proof that was formalized is due
+        to one of these sessions and is shorter than the earlier ones. Other
+        sessions were given the proofs, or only the statements, and were asked
+        to find errors.
+    - method: agent
+      models: [Claude Opus 5.6]
+      framework: Claude Code
+      tool_setup: >-
+        Lean, 28 December 2026. One session wrote the statement files, a plan
+        of the formal proof and a template of the library for both entries, in
+        which 26 lemmas were still open. A second session, with eight helpers,
+        proved these lemmas and moved the package to Lean 4.37.1. The first
+        session then checked the result in a fresh clone, moved the definitions
+        of the solution files into Uniq/Statement.lean, and wrote the metadata
+        and the accompanying texts. The helpers of the second session used 2.26
+        million tokens for both entries; no total cost was recorded.
+  notes: >-
+    The human author chose the problem, directed the research and approved the
+    wording of the final theorem. This package is machine-generated and the
+    author has not fully checked the proofs. As of 2026-12-28 the author is
+    preparing a human-facing version of the proofs. AI systems are credited
+    here and in the first source entry, and are not listed as authors or
+    maintainers.
+
+review:
+  status: agent-reviewed
+  reviewers: [Claude Opus 5.6 (Anthropic)]
+  notes: >-
+    No human has fully checked the informal proof or the Lean files. Sessions
+    of Claude that had not taken part in finding the proof looked for errors in
+    the informal proof and found no gap in the parts used here. A session that
+    had not written any part of the package compared the outline in PROOF.md
+    and the metadata with the Lean files. All these sessions belong to the same
+    family of AI models as the authors of the proof and may share their blind
+    spots. The machine checks made before submission are listed in README.md.
+    This file is part of the submitted commit and therefore cannot report
+    Palomar's own verification of that commit.
+
+status:
+  scope: >-
+    The declaration selected by comparator-interior.json asserts that a subset
+    of the circle is a set of uniqueness if all its closed subsets are. The
+    repository also contains the companion entry on the Union Problem
+    (union/formalization.yaml).
+  sorry_count: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: SetsOfUniqueness.isSetOfUniqueness_of_forall_isClosed_subset
+      file: InteriorSolution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator-interior.json
+
+fidelity:
+  divergences: >-
+    The book asks the question for all sets of interior uniqueness, reduces it
+    to countable unions of G_δ sets, and states the problem for these (p. 47).
+    The Lean theorem is about all sets. No other divergence is known. The
+    circle is Mathlib's AddCircle (2 * π). A trigonometric series is a function
+    c : ℤ → ℂ with no condition on its growth, and convergence means that the
+    sums over |n| ≤ N of c(n) exp(inx) tend to 0 for every point x outside the
+    set. ModelTests.lean proves that this is the definition for real x with
+    explicit exponentials (isSetOfUniqueness_iff_real), that the empty set is a
+    set of uniqueness (Cantor), and that neither the circle nor any closed set
+    of positive measure is one. For closed P the theorem has no content,
+    because P is then one of its own closed subsets. The hypothesis is about
+    all closed subsets of P, including those of positive measure; if P contains
+    such a set, the hypothesis fails. The theorem says nothing about other
+    notions of convergence, about extended uniqueness, or about other problems
+    of the list in the book. Novelty is discussed in the note of the first
+    source entry.
+
+alignment:
+  statements:
+    - source: >-
+        Every set of interior uniqueness is a set of uniqueness (Kechris and
+        Louveau, p. 47, where this is asked for all sets and then stated as the
+        Interior Problem for countable unions of G_δ sets, and Problem 3, p.
+        349; the answer is yes).
+      lean: SetsOfUniqueness.isSetOfUniqueness_of_forall_isClosed_subset
+      module: InteriorChallenge
+      proved_in: InteriorSolution
+      status: proved
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib.
